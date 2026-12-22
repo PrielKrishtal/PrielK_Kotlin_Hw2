@@ -4,4 +4,5 @@
     <string name="game_over_message">המשחק נגמר! מתחיל סיבוב חדש 🔄</string>
     <string name="move_left">זוז שמאלה</string>
     <string name="move_right">זוז ימינה</string>
+    <string name="score_label">ניקוד: %1$d</string>
 </resources>

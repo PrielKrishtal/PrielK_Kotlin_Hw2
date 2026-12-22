@@ -590,6 +590,20 @@
 
     </androidx.appcompat.widget.LinearLayoutCompat>
 
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/main_LBL_score"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentTop="true"
+        android:layout_alignParentLeft="true"
+        android:layout_marginLeft="@dimen/score_margin_left"
+        android:layout_marginTop="@dimen/score_margin_top"
+        android:textColor="@color/white"
+        android:textSize="@dimen/score_text_size"
+        android:textStyle="bold"
+        tools:text="Score: 000" />
+
+
     <com.google.android.material.floatingactionbutton.FloatingActionButton
         android:id="@+id/main_FAB_left"
         android:contentDescription="@string/move_left"

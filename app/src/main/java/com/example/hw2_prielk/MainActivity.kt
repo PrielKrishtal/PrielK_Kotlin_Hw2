@@ -19,7 +19,7 @@ import android.os.VibratorManager
 import android.widget.Toast
 import android.os.Build
 import android.os.Vibrator
-
+import com.google.android.material.textview.MaterialTextView
 
 class MainActivity : AppCompatActivity() {
     private lateinit var gameManager: GameManager
@@ -29,6 +29,8 @@ class MainActivity : AppCompatActivity() {
     private lateinit var main_IMG_obstacles: Array<Array<AppCompatImageView>>
     private lateinit var main_FAB_left: FloatingActionButton
     private lateinit var main_FAB_right: FloatingActionButton
+
+    private lateinit var main_LBL_score: MaterialTextView
 
     private val handler: Handler = Handler(Looper.getMainLooper())
 
@@ -137,6 +139,7 @@ class MainActivity : AppCompatActivity() {
         )
         main_FAB_left = findViewById(R.id.main_FAB_left)
         main_FAB_right = findViewById(R.id.main_FAB_right)
+        main_LBL_score = findViewById(R.id.main_LBL_score)
     }
 
     override fun onStart() {
@@ -195,10 +198,12 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
-        // hearts: show as many as lives left (same pattern as the lecturer)
+
         main_IMG_hearts.forEachIndexed { index, heart ->
             heart.visibility = if (index < gameManager.livesLeft) View.VISIBLE else View.INVISIBLE
         }
+
+        main_LBL_score.text = getString(R.string.score_label, gameManager.score)
     }
 
     private fun onCrash() {

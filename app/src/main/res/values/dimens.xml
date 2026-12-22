@@ -10,4 +10,8 @@
     <dimen name="rider_height">60dp</dimen>
     <dimen name="fab_margin_side">26dp</dimen>
     <dimen name="fab_margin_bottom">32dp</dimen>
+    <dimen name="score_margin_left">32dp</dimen>
+    <dimen name="score_text_size">28sp</dimen>
+    <dimen name="score_margin_top">18dp</dimen>
+
 </resources>

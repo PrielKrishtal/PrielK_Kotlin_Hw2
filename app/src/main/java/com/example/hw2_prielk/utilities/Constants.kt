@@ -6,7 +6,7 @@ object Constants {
         const val LANES: Int = 5
         const val SPAWN_INTERVAL: Int = 2
         const val COIN_SCORE: Int = 10
-        const val COIN_CHANCE: Int = 5
+        const val COIN_CHANCE: Int = 8
     }
 
     object Timer {
