@@ -65,38 +65,73 @@ class MainActivity : AppCompatActivity() {
         main_IMG_riders = arrayOf(
             findViewById(R.id.main_IMG_rider0),
             findViewById(R.id.main_IMG_rider1),
-            findViewById(R.id.main_IMG_rider2)
+            findViewById(R.id.main_IMG_rider2),
+            findViewById(R.id.main_IMG_rider3),
+            findViewById(R.id.main_IMG_rider4)
         )
         main_IMG_obstacles = arrayOf(
             arrayOf(
                 findViewById(R.id.main_IMG_obstacle_0_0),
                 findViewById(R.id.main_IMG_obstacle_0_1),
-                findViewById(R.id.main_IMG_obstacle_0_2)
+                findViewById(R.id.main_IMG_obstacle_0_2),
+                findViewById(R.id.main_IMG_obstacle_0_3),
+                findViewById(R.id.main_IMG_obstacle_0_4)
             ),
             arrayOf(
                 findViewById(R.id.main_IMG_obstacle_1_0),
                 findViewById(R.id.main_IMG_obstacle_1_1),
-                findViewById(R.id.main_IMG_obstacle_1_2)
+                findViewById(R.id.main_IMG_obstacle_1_2),
+                findViewById(R.id.main_IMG_obstacle_1_3),
+                findViewById(R.id.main_IMG_obstacle_1_4)
             ),
             arrayOf(
                 findViewById(R.id.main_IMG_obstacle_2_0),
                 findViewById(R.id.main_IMG_obstacle_2_1),
-                findViewById(R.id.main_IMG_obstacle_2_2)
+                findViewById(R.id.main_IMG_obstacle_2_2),
+                findViewById(R.id.main_IMG_obstacle_2_3),
+                findViewById(R.id.main_IMG_obstacle_2_4)
             ),
             arrayOf(
                 findViewById(R.id.main_IMG_obstacle_3_0),
                 findViewById(R.id.main_IMG_obstacle_3_1),
-                findViewById(R.id.main_IMG_obstacle_3_2)
+                findViewById(R.id.main_IMG_obstacle_3_2),
+                findViewById(R.id.main_IMG_obstacle_3_3),
+                findViewById(R.id.main_IMG_obstacle_3_4)
             ),
             arrayOf(
                 findViewById(R.id.main_IMG_obstacle_4_0),
                 findViewById(R.id.main_IMG_obstacle_4_1),
-                findViewById(R.id.main_IMG_obstacle_4_2)
+                findViewById(R.id.main_IMG_obstacle_4_2),
+                findViewById(R.id.main_IMG_obstacle_4_3),
+                findViewById(R.id.main_IMG_obstacle_4_4)
             ),
             arrayOf(
                 findViewById(R.id.main_IMG_obstacle_5_0),
                 findViewById(R.id.main_IMG_obstacle_5_1),
-                findViewById(R.id.main_IMG_obstacle_5_2)
+                findViewById(R.id.main_IMG_obstacle_5_2),
+                findViewById(R.id.main_IMG_obstacle_5_3),
+                findViewById(R.id.main_IMG_obstacle_5_4)
+            ),
+            arrayOf(
+                findViewById(R.id.main_IMG_obstacle_6_0),
+                findViewById(R.id.main_IMG_obstacle_6_1),
+                findViewById(R.id.main_IMG_obstacle_6_2),
+                findViewById(R.id.main_IMG_obstacle_6_3),
+                findViewById(R.id.main_IMG_obstacle_6_4)
+            ),
+            arrayOf(
+                findViewById(R.id.main_IMG_obstacle_7_0),
+                findViewById(R.id.main_IMG_obstacle_7_1),
+                findViewById(R.id.main_IMG_obstacle_7_2),
+                findViewById(R.id.main_IMG_obstacle_7_3),
+                findViewById(R.id.main_IMG_obstacle_7_4)
+            ),
+            arrayOf(
+                findViewById(R.id.main_IMG_obstacle_8_0),
+                findViewById(R.id.main_IMG_obstacle_8_1),
+                findViewById(R.id.main_IMG_obstacle_8_2),
+                findViewById(R.id.main_IMG_obstacle_8_3),
+                findViewById(R.id.main_IMG_obstacle_8_4)
             )
         )
         main_FAB_left = findViewById(R.id.main_FAB_left)

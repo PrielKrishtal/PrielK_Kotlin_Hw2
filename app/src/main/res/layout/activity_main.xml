@@ -15,6 +15,8 @@
         android:layout_height="match_parent"
         android:paddingTop="@dimen/road_padding_top"
         android:paddingBottom="@dimen/road_padding_bottom"
+        android:paddingLeft="@dimen/road_padding_side"
+        android:paddingRight="@dimen/road_padding_side"
         android:background="@drawable/bg_road">
 
 
@@ -79,6 +81,37 @@
 
             <androidx.appcompat.widget.AppCompatImageView
                 android:id="@+id/main_IMG_obstacle_5_0"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:padding="@dimen/cell_padding"
+                android:visibility="invisible"
+                tools:visibility="visible"
+                app:srcCompat="@drawable/ic_car" />
+
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/main_IMG_obstacle_6_0"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:padding="@dimen/cell_padding"
+                android:visibility="invisible"
+                tools:visibility="visible"
+                app:srcCompat="@drawable/ic_car" />
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/main_IMG_obstacle_7_0"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:padding="@dimen/cell_padding"
+                android:visibility="invisible"
+                tools:visibility="visible"
+                app:srcCompat="@drawable/ic_car" />
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/main_IMG_obstacle_8_0"
                 android:layout_width="match_parent"
                 android:layout_height="0dp"
                 android:layout_weight="1"
@@ -163,10 +196,42 @@
                 android:visibility="invisible"
                 tools:visibility="visible"
                 app:srcCompat="@drawable/ic_car" />
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/main_IMG_obstacle_6_1"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:padding="@dimen/cell_padding"
+                android:visibility="invisible"
+                tools:visibility="visible"
+                app:srcCompat="@drawable/ic_car" />
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/main_IMG_obstacle_7_1"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:padding="@dimen/cell_padding"
+                android:visibility="invisible"
+                tools:visibility="visible"
+                app:srcCompat="@drawable/ic_car" />
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/main_IMG_obstacle_8_1"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:padding="@dimen/cell_padding"
+                android:visibility="invisible"
+                tools:visibility="visible"
+                app:srcCompat="@drawable/ic_car" />
+
             <androidx.appcompat.widget.AppCompatImageView
                 android:id="@+id/main_IMG_rider1"
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/rider_height"
+                android:visibility="invisible"
                 app:srcCompat="@drawable/ic_rider"
                 />
         </androidx.appcompat.widget.LinearLayoutCompat>
@@ -239,8 +304,253 @@
                 android:visibility="invisible"
                 tools:visibility="visible"
                 app:srcCompat="@drawable/ic_car" />
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/main_IMG_obstacle_6_2"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:padding="@dimen/cell_padding"
+                android:visibility="invisible"
+                tools:visibility="visible"
+                app:srcCompat="@drawable/ic_car" />
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/main_IMG_obstacle_7_2"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:padding="@dimen/cell_padding"
+                android:visibility="invisible"
+                tools:visibility="visible"
+                app:srcCompat="@drawable/ic_car" />
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/main_IMG_obstacle_8_2"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:padding="@dimen/cell_padding"
+                android:visibility="invisible"
+                tools:visibility="visible"
+                app:srcCompat="@drawable/ic_car" />
+
             <androidx.appcompat.widget.AppCompatImageView
                 android:id="@+id/main_IMG_rider2"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/rider_height"
+                app:srcCompat="@drawable/ic_rider"
+                android:visibility="visible"
+                />
+        </androidx.appcompat.widget.LinearLayoutCompat>
+
+        <androidx.appcompat.widget.LinearLayoutCompat
+            android:id="@+id/main_LAY_lane3"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="bottom"
+            >
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/main_IMG_obstacle_0_3"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:padding="@dimen/cell_padding"
+                android:visibility="invisible"
+                tools:visibility="visible"
+                app:srcCompat="@drawable/ic_car" />
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/main_IMG_obstacle_1_3"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:padding="@dimen/cell_padding"
+                android:visibility="invisible"
+                tools:visibility="visible"
+                app:srcCompat="@drawable/ic_car" />
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/main_IMG_obstacle_2_3"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:padding="@dimen/cell_padding"
+                android:visibility="invisible"
+                tools:visibility="visible"
+                app:srcCompat="@drawable/ic_car" />
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/main_IMG_obstacle_3_3"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:padding="@dimen/cell_padding"
+                android:visibility="invisible"
+                tools:visibility="visible"
+                app:srcCompat="@drawable/ic_car" />
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/main_IMG_obstacle_4_3"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:padding="@dimen/cell_padding"
+                android:visibility="invisible"
+                tools:visibility="visible"
+                app:srcCompat="@drawable/ic_car" />
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/main_IMG_obstacle_5_3"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:padding="@dimen/cell_padding"
+                android:visibility="invisible"
+                tools:visibility="visible"
+                app:srcCompat="@drawable/ic_car" />
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/main_IMG_obstacle_6_3"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:padding="@dimen/cell_padding"
+                android:visibility="invisible"
+                tools:visibility="visible"
+                app:srcCompat="@drawable/ic_car" />
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/main_IMG_obstacle_7_3"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:padding="@dimen/cell_padding"
+                android:visibility="invisible"
+                tools:visibility="visible"
+                app:srcCompat="@drawable/ic_car" />
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/main_IMG_obstacle_8_3"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:padding="@dimen/cell_padding"
+                android:visibility="invisible"
+                tools:visibility="visible"
+                app:srcCompat="@drawable/ic_car" />
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/main_IMG_rider3"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/rider_height"
+                app:srcCompat="@drawable/ic_rider"
+                android:visibility="invisible"
+                />
+        </androidx.appcompat.widget.LinearLayoutCompat>
+
+        <androidx.appcompat.widget.LinearLayoutCompat
+            android:id="@+id/main_LAY_lane4"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="bottom"
+            >
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/main_IMG_obstacle_0_4"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:padding="@dimen/cell_padding"
+                android:visibility="invisible"
+                tools:visibility="visible"
+                app:srcCompat="@drawable/ic_car" />
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/main_IMG_obstacle_1_4"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:padding="@dimen/cell_padding"
+                android:visibility="invisible"
+                tools:visibility="visible"
+                app:srcCompat="@drawable/ic_car" />
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/main_IMG_obstacle_2_4"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:padding="@dimen/cell_padding"
+                android:visibility="invisible"
+                tools:visibility="visible"
+                app:srcCompat="@drawable/ic_car" />
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/main_IMG_obstacle_3_4"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:padding="@dimen/cell_padding"
+                android:visibility="invisible"
+                tools:visibility="visible"
+                app:srcCompat="@drawable/ic_car" />
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/main_IMG_obstacle_4_4"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:padding="@dimen/cell_padding"
+                android:visibility="invisible"
+                tools:visibility="visible"
+                app:srcCompat="@drawable/ic_car" />
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/main_IMG_obstacle_5_4"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:padding="@dimen/cell_padding"
+                android:visibility="invisible"
+                tools:visibility="visible"
+                app:srcCompat="@drawable/ic_car" />
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/main_IMG_obstacle_6_4"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:padding="@dimen/cell_padding"
+                android:visibility="invisible"
+                tools:visibility="visible"
+                app:srcCompat="@drawable/ic_car" />
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/main_IMG_obstacle_7_4"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:padding="@dimen/cell_padding"
+                android:visibility="invisible"
+                tools:visibility="visible"
+                app:srcCompat="@drawable/ic_car" />
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/main_IMG_obstacle_8_4"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:padding="@dimen/cell_padding"
+                android:visibility="invisible"
+                tools:visibility="visible"
+                app:srcCompat="@drawable/ic_car" />
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/main_IMG_rider4"
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/rider_height"
                 app:srcCompat="@drawable/ic_rider"

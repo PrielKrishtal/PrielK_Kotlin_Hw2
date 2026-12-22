@@ -2,8 +2,8 @@ package com.example.hw2_prielk.utilities
 
 object Constants {
     object GameLogic {
-        const val ROWS: Int = 6
-        const val LANES: Int = 3
+        const val ROWS: Int = 9
+        const val LANES: Int = 5
         const val SPAWN_INTERVAL: Int = 2
     }
 
