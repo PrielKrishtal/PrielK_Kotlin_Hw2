@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name" translatable="false">Delivery Rush</string>
+    <string name="crash_message">Crash! 💥</string>
+    <string name="game_over_message">Game Over! Loading New round 🔄</string>
+    <string name="move_left">Move left</string>
+    <string name="move_right">Move right</string>
+</resources>

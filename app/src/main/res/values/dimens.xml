@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="heart_dimens">50dp</dimen>
+    <dimen name="hearts_margin_end">32dp</dimen>
+    <dimen name="hearts_margin_top">10dp</dimen>
+    <dimen name="road_padding_top">70dp</dimen>
+    <dimen name="road_padding_bottom">120dp</dimen>
+    <dimen name="cell_padding">8dp</dimen>
+    <dimen name="rider_height">90dp</dimen>
+    <dimen name="fab_margin_side">26dp</dimen>
+    <dimen name="fab_margin_bottom">32dp</dimen>
+</resources>
