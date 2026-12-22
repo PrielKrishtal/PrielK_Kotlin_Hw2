@@ -1,6 +1,6 @@
 package com.example.hw2_prielk
 
-
+import com.example.hw2_prielk.logic.CellType
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
@@ -19,6 +19,7 @@ import android.os.VibratorManager
 import android.widget.Toast
 import android.os.Build
 import android.os.Vibrator
+
 
 class MainActivity : AppCompatActivity() {
     private lateinit var gameManager: GameManager
@@ -179,8 +180,18 @@ class MainActivity : AppCompatActivity() {
 
         for (row in 0 until gameManager.rows) {
             for (lane in 0 until gameManager.lanes) {
-                main_IMG_obstacles[row][lane].visibility =
-                    if (gameManager.obstacles[row][lane]) View.VISIBLE else View.INVISIBLE
+                val image = main_IMG_obstacles[row][lane]
+                when (gameManager.cells[row][lane]) {
+                    CellType.EMPTY -> image.visibility = View.INVISIBLE
+                    CellType.CAR -> {
+                        image.setImageResource(R.drawable.ic_car)
+                        image.visibility = View.VISIBLE
+                    }
+                    CellType.COIN -> {
+                        image.setImageResource(R.drawable.ic_coin)
+                        image.visibility = View.VISIBLE
+                    }
+                }
             }
         }
 
