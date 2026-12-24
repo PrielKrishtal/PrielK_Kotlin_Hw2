@@ -1,9 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="crash_message">התנגשות! 💥</string>
-    <string name="game_over_message">המשחק נגמר! מתחיל סיבוב חדש 🔄</string>
+    <string name="game_over_message">המשחק נגמר! 💥</string>
     <string name="move_left">זוז שמאלה</string>
     <string name="move_right">זוז ימינה</string>
     <string name="score_label">ניקוד: %1$d</string>
     <string name="distance_label">%1$d מרחק</string>
+    <string name="menu_slow">כפתורים: איטי</string>
+    <string name="menu_fast">כפתורים: מהיר</string>
+    <string name="menu_sensor">מצב חיישן</string>
+    <string name="menu_scores">טבלת שיאים</string>
 </resources>

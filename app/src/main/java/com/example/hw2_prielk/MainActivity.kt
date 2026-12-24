@@ -15,6 +15,7 @@ import com.google.android.material.floatingactionbutton.FloatingActionButton
 import com.example.hw2_prielk.logic.GameManager
 import com.google.android.material.textview.MaterialTextView
 import com.example.hw2_prielk.utilities.SignalManager
+import android.content.Intent
 
 class MainActivity : AppCompatActivity() {
     private lateinit var gameManager: GameManager
@@ -29,13 +30,15 @@ class MainActivity : AppCompatActivity() {
     private lateinit var main_LBL_distance: MaterialTextView
 
     private val handler: Handler = Handler(Looper.getMainLooper())
+    private var delay: Long = Constants.Timer.SLOW_DELAY
+    private var isSensorMode: Boolean = false
 
     private val runnable = object : Runnable {
         override fun run() {
             val crashed = gameManager.tick()
             if (crashed) onCrash()
             refreshUI()
-            handler.postDelayed(this, Constants.Timer.DELAY)
+            handler.postDelayed(this, delay)
         }
     }
 
@@ -51,6 +54,7 @@ class MainActivity : AppCompatActivity() {
         }
 
         findViews()
+        readMenuChoice()
         gameManager = GameManager(main_IMG_hearts.size)
         savedInstanceState?.let { restoreInstanceState(it) }
         initViews()
@@ -72,6 +76,21 @@ class MainActivity : AppCompatActivity() {
             distance = savedInstanceState.getInt(Constants.StateKeys.DISTANCE),
             coins = savedInstanceState.getInt(Constants.StateKeys.COINS)
         )
+    }
+
+    private fun readMenuChoice() {
+        val bundle: Bundle? = intent.extras
+        isSensorMode = bundle?.getBoolean(Constants.BundleKeys.SENSOR_MODE) ?: false
+        val speedType = bundle?.getString(Constants.BundleKeys.SPEED_TYPE)
+            ?: Constants.SpeedType.SLOW
+
+        delay = if (speedType == Constants.SpeedType.FAST) Constants.Timer.FAST_DELAY
+        else Constants.Timer.SLOW_DELAY
+
+        if (isSensorMode) {
+            main_FAB_left.visibility = View.INVISIBLE
+            main_FAB_right.visibility = View.INVISIBLE
+        }
     }
 
     private fun findViews() {
@@ -237,5 +256,13 @@ class MainActivity : AppCompatActivity() {
         SignalManager
             .getInstance()
             .playCrashSound()
+
+        if (gameManager.crashes == 0) changeActivity()
+    }
+
+    private fun changeActivity() {
+        val intent = Intent(this, MenuActivity::class.java)
+        startActivity(intent)
+        finish()
     }
 }

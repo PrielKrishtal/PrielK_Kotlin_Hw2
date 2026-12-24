@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_road"
+    tools:context=".MenuActivity">
+
+    <com.google.android.material.textview.MaterialTextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_above="@+id/menu_BTN_slow"
+        android:layout_centerHorizontal="true"
+        android:layout_marginBottom="@dimen/menu_title_margin"
+        android:text="@string/app_name"
+        android:textColor="@color/white"
+        android:textSize="@dimen/menu_title_size"
+        android:textStyle="bold" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/menu_BTN_slow"
+        android:layout_width="@dimen/menu_button_width"
+        android:layout_height="@dimen/menu_button_height"
+        android:layout_above="@+id/menu_BTN_fast"
+        android:layout_centerHorizontal="true"
+        android:layout_marginBottom="@dimen/menu_button_margin"
+        android:backgroundTint="@color/fab_bg"
+        android:text="@string/menu_slow"
+        android:textColor="@color/white"
+        android:textSize="@dimen/menu_button_text_size" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/menu_BTN_fast"
+        android:layout_width="@dimen/menu_button_width"
+        android:layout_height="@dimen/menu_button_height"
+        android:layout_centerInParent="true"
+        android:layout_marginBottom="@dimen/menu_button_margin"
+        android:backgroundTint="@color/fab_bg"
+        android:text="@string/menu_fast"
+        android:textColor="@color/white"
+        android:textSize="@dimen/menu_button_text_size" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/menu_BTN_sensor"
+        android:layout_width="@dimen/menu_button_width"
+        android:layout_height="@dimen/menu_button_height"
+        android:layout_below="@id/menu_BTN_fast"
+        android:layout_centerHorizontal="true"
+        android:layout_marginBottom="@dimen/menu_button_margin"
+        android:backgroundTint="@color/fab_bg"
+        android:text="@string/menu_sensor"
+        android:textColor="@color/white"
+        android:textSize="@dimen/menu_button_text_size" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/menu_BTN_scores"
+        android:layout_width="@dimen/menu_button_width"
+        android:layout_height="@dimen/menu_button_height"
+        android:layout_below="@id/menu_BTN_sensor"
+        android:layout_centerHorizontal="true"
+        android:backgroundTint="@color/fab_bg"
+        android:text="@string/menu_scores"
+        android:textColor="@color/white"
+        android:textSize="@dimen/menu_button_text_size" />
+
+    <androidx.appcompat.widget.AppCompatImageView
+        android:layout_width="@dimen/menu_logo_size"
+        android:layout_height="@dimen/menu_logo_size"
+        android:layout_below="@id/menu_BTN_scores"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="@dimen/menu_logo_margin"
+        android:importantForAccessibility="no"
+        app:srcCompat="@drawable/ic_rider" />
+
+</RelativeLayout>

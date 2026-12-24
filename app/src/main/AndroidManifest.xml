@@ -13,7 +13,7 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Hw2_PrielK">
         <activity
-            android:name=".MainActivity"
+            android:name=".MenuActivity"
             android:screenOrientation="portrait"
             android:exported="true"
             android:windowSoftInputMode="adjustResize">
@@ -23,6 +23,11 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <activity
+            android:name=".MainActivity"
+            android:screenOrientation="portrait"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>

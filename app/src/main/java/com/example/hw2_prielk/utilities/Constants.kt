@@ -10,7 +10,18 @@ object Constants {
     }
 
     object Timer {
-        const val DELAY: Long = 800L
+        const val SLOW_DELAY: Long = 800L
+        const val FAST_DELAY: Long = 500L
+    }
+
+    object SpeedType {
+        const val SLOW: String = "SLOW"
+        const val FAST: String = "FAST"
+    }
+
+    object BundleKeys {
+        const val SENSOR_MODE: String = "SENSOR_MODE"
+        const val SPEED_TYPE: String = "SPEED_TYPE"
     }
 
 

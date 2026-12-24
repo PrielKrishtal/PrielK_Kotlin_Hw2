@@ -14,5 +14,12 @@
     <dimen name="score_text_size">28sp</dimen>
     <dimen name="score_margin_top">4dp</dimen>
     <dimen name="distance_text_size">20sp</dimen>
-
+    <dimen name="menu_title_size">48sp</dimen>
+    <dimen name="menu_title_margin">56dp</dimen>
+    <dimen name="menu_button_width">300dp</dimen>
+    <dimen name="menu_button_margin">12dp</dimen>
+    <dimen name="menu_button_height">72dp</dimen>
+    <dimen name="menu_button_text_size">20sp</dimen>
+    <dimen name="menu_logo_size">110dp</dimen>
+    <dimen name="menu_logo_margin">24dp</dimen>
 </resources>

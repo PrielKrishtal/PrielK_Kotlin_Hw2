@@ -1,9 +1,13 @@
 <resources>
     <string name="app_name" translatable="false">Delivery Rush</string>
     <string name="crash_message">Crash! 💥</string>
-    <string name="game_over_message">Game Over! Loading New round 🔄</string>
+    <string name="game_over_message">Game Over! 💥</string>
     <string name="move_left">Move left</string>
     <string name="move_right">Move right</string>
     <string name="score_label">Score: %1$d</string>
     <string name="distance_label">%1$d m</string>
+    <string name="menu_slow">Buttons: Slow</string>
+    <string name="menu_fast">Buttons: Fast</string>
+    <string name="menu_sensor">Sensor Mode</string>
+    <string name="menu_scores">High Scores</string>
 </resources>
