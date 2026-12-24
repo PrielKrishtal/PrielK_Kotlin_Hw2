@@ -603,6 +603,15 @@
         android:textStyle="bold"
         tools:text="Score: 000" />
 
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/main_LBL_distance"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/main_LBL_score"
+        android:layout_alignLeft="@id/main_LBL_score"
+        android:textColor="@color/white"
+        android:textSize="@dimen/distance_text_size"
+        tools:text="45 m" />
 
     <com.google.android.material.floatingactionbutton.FloatingActionButton
         android:id="@+id/main_FAB_left"

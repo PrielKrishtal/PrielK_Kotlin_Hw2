@@ -31,6 +31,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var main_FAB_right: FloatingActionButton
 
     private lateinit var main_LBL_score: MaterialTextView
+    private lateinit var main_LBL_distance: MaterialTextView
 
     private val handler: Handler = Handler(Looper.getMainLooper())
 
@@ -56,7 +57,26 @@ class MainActivity : AppCompatActivity() {
 
         findViews()
         gameManager = GameManager(main_IMG_hearts.size)
+        savedInstanceState?.let { restoreInstanceState(it) }
         initViews()
+    }
+
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putInt(Constants.StateKeys.RIDER_LANE, gameManager.riderLane)
+        outState.putInt(Constants.StateKeys.CRASHES, gameManager.crashes)
+        outState.putInt(Constants.StateKeys.DISTANCE, gameManager.distance)
+        outState.putInt(Constants.StateKeys.COINS, gameManager.coins)
+    }
+
+    private fun restoreInstanceState(savedInstanceState: Bundle) {
+        gameManager.restore(
+            riderLane = savedInstanceState.getInt(Constants.StateKeys.RIDER_LANE),
+            crashes = savedInstanceState.getInt(Constants.StateKeys.CRASHES),
+            distance = savedInstanceState.getInt(Constants.StateKeys.DISTANCE),
+            coins = savedInstanceState.getInt(Constants.StateKeys.COINS)
+        )
     }
 
     private fun findViews() {
@@ -140,6 +160,7 @@ class MainActivity : AppCompatActivity() {
         main_FAB_left = findViewById(R.id.main_FAB_left)
         main_FAB_right = findViewById(R.id.main_FAB_right)
         main_LBL_score = findViewById(R.id.main_LBL_score)
+        main_LBL_distance = findViewById(R.id.main_LBL_distance)
     }
 
     override fun onStart() {
@@ -204,6 +225,7 @@ class MainActivity : AppCompatActivity() {
         }
 
         main_LBL_score.text = getString(R.string.score_label, gameManager.score)
+        main_LBL_distance.text = getString(R.string.distance_label, gameManager.distance)
     }
 
     private fun onCrash() {

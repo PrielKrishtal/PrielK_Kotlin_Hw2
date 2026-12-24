@@ -17,4 +17,11 @@ object Constants {
     object Signal {
         const val VIBRATION_DURATION: Long = 300L   // ms
     }
+
+    object StateKeys {
+        const val RIDER_LANE: String = "RIDER_LANE"
+        const val CRASHES: String = "CRASHES"
+        const val DISTANCE: String = "DISTANCE"
+        const val COINS: String = "COINS"
+    }
 }

@@ -16,8 +16,14 @@ class GameManager(private val lifeCount: Int = 3) {
     var crashes: Int = 0
         private set
 
-    var score: Int = 0
+    var distance: Int = 0
         private set
+
+    var coins: Int = 0
+        private set
+
+    val score: Int
+        get() = distance + coins * Constants.GameLogic.COIN_SCORE
 
     val livesLeft: Int
         get() = lifeCount - crashes
@@ -34,9 +40,10 @@ class GameManager(private val lifeCount: Int = 3) {
 
     // Moves the road one step down. Returns true if the rider crashed.
     fun tick(): Boolean {
+        distance++
         val reached = cells[rows - 1][riderLane]  //the obj before the rider
         val crashed = reached == CellType.CAR //if it's a car its true
-        if (reached == CellType.COIN) score += Constants.GameLogic.COIN_SCORE
+        if (reached == CellType.COIN) coins++
 
         // shift every row down one (from the bottom up, so nothing gets overwritten)
         for (row in rows - 1 downTo 1) {
@@ -60,6 +67,12 @@ class GameManager(private val lifeCount: Int = 3) {
         return crashed
     }
 
+    fun restore(riderLane: Int, crashes: Int, distance: Int, coins: Int) {
+        this.riderLane = riderLane
+        this.crashes = crashes
+        this.distance = distance
+        this.coins = coins
+    }
     private fun onCrash() {
         crashes++
         if (crashes >= lifeCount) resetRound()
@@ -67,7 +80,8 @@ class GameManager(private val lifeCount: Int = 3) {
 
     private fun resetRound() {
         crashes = 0
-        score = 0
+        distance = 0
+        coins = 0
         cells.forEach { row -> row.fill(CellType.EMPTY) }
         riderLane = lanes / 2
         ticksSinceSpawn = 0

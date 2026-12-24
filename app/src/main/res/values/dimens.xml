@@ -12,6 +12,7 @@
     <dimen name="fab_margin_bottom">32dp</dimen>
     <dimen name="score_margin_left">32dp</dimen>
     <dimen name="score_text_size">28sp</dimen>
-    <dimen name="score_margin_top">18dp</dimen>
+    <dimen name="score_margin_top">4dp</dimen>
+    <dimen name="distance_text_size">20sp</dimen>
 
 </resources>
