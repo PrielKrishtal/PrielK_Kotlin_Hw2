@@ -13,13 +13,8 @@ import android.view.View
 import androidx.appcompat.widget.AppCompatImageView
 import com.google.android.material.floatingactionbutton.FloatingActionButton
 import com.example.hw2_prielk.logic.GameManager
-import android.content.Context
-import android.os.VibrationEffect
-import android.os.VibratorManager
-import android.widget.Toast
-import android.os.Build
-import android.os.Vibrator
 import com.google.android.material.textview.MaterialTextView
+import com.example.hw2_prielk.utilities.SignalManager
 
 class MainActivity : AppCompatActivity() {
     private lateinit var gameManager: GameManager
@@ -232,26 +227,15 @@ class MainActivity : AppCompatActivity() {
         val message =
             if (gameManager.crashes == 0) R.string.game_over_message   // just reset → game over
             else R.string.crash_message
-        Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
-        vibrate()
-    }
 
-    private fun vibrate() {
-        val vibrator: Vibrator =
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                val vibratorManager =
-                    getSystemService(Context.VIBRATOR_MANAGER_SERVICE) as VibratorManager
-                vibratorManager.defaultVibrator
-            } else {
-                @Suppress("DEPRECATION")
-                getSystemService(Context.VIBRATOR_SERVICE) as Vibrator
-            }
-
-        vibrator.vibrate(
-            VibrationEffect.createOneShot(
-                Constants.Signal.VIBRATION_DURATION,
-                VibrationEffect.DEFAULT_AMPLITUDE
-            )
-        )
+        SignalManager
+            .getInstance()
+            .toast(getString(message), SignalManager.ToastLength.SHORT)
+        SignalManager
+            .getInstance()
+            .vibrate()
+        SignalManager
+            .getInstance()
+            .playCrashSound()
     }
 }
