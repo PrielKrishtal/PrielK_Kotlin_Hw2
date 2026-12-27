@@ -21,6 +21,9 @@ import android.hardware.Sensor
 import android.hardware.SensorEvent
 import android.hardware.SensorEventListener
 import android.hardware.SensorManager
+import com.example.hw2_prielk.model.Score
+import com.example.hw2_prielk.utilities.LocationProvider
+import com.example.hw2_prielk.utilities.ScoreRepository
 import kotlin.math.abs
 
 class MainActivity : AppCompatActivity(), SensorEventListener {
@@ -43,12 +46,15 @@ class MainActivity : AppCompatActivity(), SensorEventListener {
     private var accSensor: Sensor? = null
     private var isTiltReady: Boolean = true
 
+    private lateinit var locationProvider: LocationProvider
+    private lateinit var scoreRepository: ScoreRepository
+
     private val runnable = object : Runnable {
         override fun run() {
             val crashed = gameManager.tick()
             if (crashed) onCrash()
             refreshUI()
-            handler.postDelayed(this, delay)
+            if (!gameManager.isGameOver) handler.postDelayed(this, delay)
         }
     }
 
@@ -66,9 +72,12 @@ class MainActivity : AppCompatActivity(), SensorEventListener {
         findViews()
         readMenuChoice()
         initSensors()
+        locationProvider = LocationProvider(this)
+        scoreRepository = ScoreRepository(this)
         gameManager = GameManager(main_IMG_hearts.size)
         savedInstanceState?.let { restoreInstanceState(it) }
         initViews()
+        if (gameManager.isGameOver) onGameOver()   // rebuilt while saving: save again
     }
 
 
@@ -242,6 +251,7 @@ class MainActivity : AppCompatActivity(), SensorEventListener {
     }
 
     private fun startTicking() {
+        if (gameManager.isGameOver) return
         handler.removeCallbacks(runnable)
         handler.post(runnable)
     }
@@ -298,7 +308,7 @@ class MainActivity : AppCompatActivity(), SensorEventListener {
 
     private fun onCrash() {
         val message =
-            if (gameManager.crashes == 0) R.string.game_over_message   // just reset → game over
+            if (gameManager.isGameOver) R.string.game_over_message
             else R.string.crash_message
 
         SignalManager
@@ -311,7 +321,21 @@ class MainActivity : AppCompatActivity(), SensorEventListener {
             .getInstance()
             .playCrashSound()
 
-        if (gameManager.crashes == 0) changeActivity()
+        if (gameManager.isGameOver) onGameOver()
+    }
+
+    private fun onGameOver() {
+        locationProvider.getLocation { location ->
+            if (isDestroyed) return@getLocation   // the rebuilt screen saves instead
+            val record = Score(
+                score = gameManager.score,
+                timestamp = System.currentTimeMillis(),
+                lat = location?.latitude,
+                lng = location?.longitude
+            )
+            scoreRepository.add(record)
+            changeActivity()
+        }
     }
 
     private fun changeActivity() {

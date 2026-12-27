@@ -1,12 +1,15 @@
 package com.example.hw2_prielk
 
+import android.Manifest
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.example.hw2_prielk.utilities.Constants
+import com.example.hw2_prielk.utilities.hasLocationPermission
 import com.google.android.material.button.MaterialButton
 
 class MenuActivity : AppCompatActivity() {
@@ -14,6 +17,13 @@ class MenuActivity : AppCompatActivity() {
     private lateinit var menu_BTN_slow: MaterialButton
     private lateinit var menu_BTN_fast: MaterialButton
     private lateinit var menu_BTN_sensor: MaterialButton
+
+    private var isSensorMode: Boolean = false
+    private var speedType: String = Constants.SpeedType.SLOW
+
+    private val locationPermissionLauncher = registerForActivityResult(
+        ActivityResultContracts.RequestMultiplePermissions()
+    ) { changeActivity() }   // allowed or refused, the game starts
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -36,12 +46,28 @@ class MenuActivity : AppCompatActivity() {
     }
 
     private fun initViews() {
-        menu_BTN_slow.setOnClickListener { changeActivity(false, Constants.SpeedType.SLOW) }
-        menu_BTN_fast.setOnClickListener { changeActivity(false, Constants.SpeedType.FAST) }
-        menu_BTN_sensor.setOnClickListener { changeActivity(true, Constants.SpeedType.SLOW) }
+        menu_BTN_slow.setOnClickListener { onStartClicked(false, Constants.SpeedType.SLOW) }
+        menu_BTN_fast.setOnClickListener { onStartClicked(false, Constants.SpeedType.FAST) }
+        menu_BTN_sensor.setOnClickListener { onStartClicked(true, Constants.SpeedType.SLOW) }
     }
 
-    private fun changeActivity(isSensorMode: Boolean, speedType: String) {
+    private fun onStartClicked(isSensorMode: Boolean, speedType: String) {
+        this.isSensorMode = isSensorMode
+        this.speedType = speedType
+
+        if (hasLocationPermission()) {
+            changeActivity()
+        } else {
+            locationPermissionLauncher.launch(
+                arrayOf(
+                    Manifest.permission.ACCESS_FINE_LOCATION,
+                    Manifest.permission.ACCESS_COARSE_LOCATION
+                )
+            )
+        }
+    }
+
+    private fun changeActivity() {
         val intent = Intent(this, MainActivity::class.java)
         val bundle = Bundle()
         bundle.putBoolean(Constants.BundleKeys.SENSOR_MODE, isSensorMode)

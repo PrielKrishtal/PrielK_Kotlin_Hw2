@@ -28,14 +28,17 @@ class GameManager(private val lifeCount: Int = 3) {
     val livesLeft: Int
         get() = lifeCount - crashes
 
+    val isGameOver: Boolean
+        get() = crashes == lifeCount
+
     private var ticksSinceSpawn: Int = 0
 
     fun moveLeft() {
-        if (riderLane > 0) riderLane--
+        if (!isGameOver && riderLane > 0) riderLane--
     }
 
     fun moveRight() {
-        if (riderLane < lanes - 1) riderLane++
+        if (!isGameOver && riderLane < lanes - 1) riderLane++
     }
 
     // Moves the road one step down. Returns true if the rider crashed.
@@ -62,7 +65,7 @@ class GameManager(private val lifeCount: Int = 3) {
             cells[0][Random.nextInt(lanes)] = CellType.COIN
         }
 
-        if (crashed) onCrash()
+        if (crashed) crashes++
 
         return crashed
     }
@@ -73,18 +76,4 @@ class GameManager(private val lifeCount: Int = 3) {
         this.distance = distance
         this.coins = coins
     }
-    private fun onCrash() {
-        crashes++
-        if (crashes >= lifeCount) resetRound()
-    }
-
-    private fun resetRound() {
-        crashes = 0
-        distance = 0
-        coins = 0
-        cells.forEach { row -> row.fill(CellType.EMPTY) }
-        riderLane = lanes / 2
-        ticksSinceSpawn = 0
-    }
-
 }
