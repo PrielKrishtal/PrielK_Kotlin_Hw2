@@ -16,8 +16,14 @@ import com.example.hw2_prielk.logic.GameManager
 import com.google.android.material.textview.MaterialTextView
 import com.example.hw2_prielk.utilities.SignalManager
 import android.content.Intent
+import android.content.Context
+import android.hardware.Sensor
+import android.hardware.SensorEvent
+import android.hardware.SensorEventListener
+import android.hardware.SensorManager
+import kotlin.math.abs
 
-class MainActivity : AppCompatActivity() {
+class MainActivity : AppCompatActivity(), SensorEventListener {
     private lateinit var gameManager: GameManager
 
     private lateinit var main_IMG_hearts: Array<AppCompatImageView>
@@ -32,6 +38,10 @@ class MainActivity : AppCompatActivity() {
     private val handler: Handler = Handler(Looper.getMainLooper())
     private var delay: Long = Constants.Timer.SLOW_DELAY
     private var isSensorMode: Boolean = false
+
+    private lateinit var sensorManager: SensorManager
+    private var accSensor: Sensor? = null
+    private var isTiltReady: Boolean = true
 
     private val runnable = object : Runnable {
         override fun run() {
@@ -55,6 +65,7 @@ class MainActivity : AppCompatActivity() {
 
         findViews()
         readMenuChoice()
+        initSensors()
         gameManager = GameManager(main_IMG_hearts.size)
         savedInstanceState?.let { restoreInstanceState(it) }
         initViews()
@@ -92,6 +103,35 @@ class MainActivity : AppCompatActivity() {
             main_FAB_right.visibility = View.INVISIBLE
         }
     }
+
+    private fun initSensors() {
+        sensorManager = getSystemService(Context.SENSOR_SERVICE) as SensorManager
+        accSensor = sensorManager.getDefaultSensor(Sensor.TYPE_ACCELEROMETER)
+    }
+
+    override fun onSensorChanged(event: SensorEvent?) {
+        if (event == null) return
+        handleLaneTilt(event.values[0])     // x: left / right
+        handleSpeedTilt(event.values[1])    // y: forward / back
+    }
+
+
+    private fun handleLaneTilt(x: Float) {
+        if (abs(x) < Constants.Tilt.NEUTRAL_THRESHOLD) {
+            isTiltReady = true
+        } else if (isTiltReady && abs(x) > Constants.Tilt.MOVE_THRESHOLD) {
+            if (x > 0) gameManager.moveLeft() else gameManager.moveRight()
+            isTiltReady = false
+            refreshUI()
+        }
+    }
+
+    private fun handleSpeedTilt(y: Float) {
+        if (y > Constants.Tilt.SPEED_THRESHOLD) delay = Constants.Timer.SLOW_DELAY
+        else if (y < -Constants.Tilt.SPEED_THRESHOLD) delay = Constants.Timer.FAST_DELAY
+    }
+
+    override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) {}
 
     private fun findViews() {
         main_IMG_hearts = arrayOf(
@@ -185,6 +225,20 @@ class MainActivity : AppCompatActivity() {
     override fun onStop() {
         super.onStop()
         stopTicking()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        if (isSensorMode) {
+            accSensor?.let {
+                sensorManager.registerListener(this, it, SensorManager.SENSOR_DELAY_GAME)
+            }
+        }
+    }
+
+    override fun onPause() {
+        super.onPause()
+        sensorManager.unregisterListener(this)
     }
 
     private fun startTicking() {

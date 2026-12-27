@@ -35,4 +35,10 @@ object Constants {
         const val DISTANCE: String = "DISTANCE"
         const val COINS: String = "COINS"
     }
+
+    object Tilt {
+        const val MOVE_THRESHOLD: Float = 3.0f
+        const val NEUTRAL_THRESHOLD: Float = 1.5f
+        const val SPEED_THRESHOLD: Float = 3.0f
+    }
 }
