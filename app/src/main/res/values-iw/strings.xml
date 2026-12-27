@@ -10,4 +10,7 @@
     <string name="menu_fast">כפתורים: מהיר</string>
     <string name="menu_sensor">מצב חיישן</string>
     <string name="menu_scores">טבלת שיאים</string>
+    <string name="back_to_menu">חזרה לתפריט</string>
+    <string name="no_scores">אין עדיין שיאים</string>
+    <string name="no_location">אין מיקום לשיא הזה</string>
 </resources>

@@ -17,6 +17,7 @@ class MenuActivity : AppCompatActivity() {
     private lateinit var menu_BTN_slow: MaterialButton
     private lateinit var menu_BTN_fast: MaterialButton
     private lateinit var menu_BTN_sensor: MaterialButton
+    private lateinit var menu_BTN_scores: MaterialButton
 
     private var isSensorMode: Boolean = false
     private var speedType: String = Constants.SpeedType.SLOW
@@ -43,12 +44,14 @@ class MenuActivity : AppCompatActivity() {
         menu_BTN_slow = findViewById(R.id.menu_BTN_slow)
         menu_BTN_fast = findViewById(R.id.menu_BTN_fast)
         menu_BTN_sensor = findViewById(R.id.menu_BTN_sensor)
+        menu_BTN_scores = findViewById(R.id.menu_BTN_scores)
     }
 
     private fun initViews() {
         menu_BTN_slow.setOnClickListener { onStartClicked(false, Constants.SpeedType.SLOW) }
         menu_BTN_fast.setOnClickListener { onStartClicked(false, Constants.SpeedType.FAST) }
         menu_BTN_sensor.setOnClickListener { onStartClicked(true, Constants.SpeedType.SLOW) }
+        menu_BTN_scores.setOnClickListener { openHighScores() }
     }
 
     private fun onStartClicked(isSensorMode: Boolean, speedType: String) {
@@ -73,6 +76,12 @@ class MenuActivity : AppCompatActivity() {
         bundle.putBoolean(Constants.BundleKeys.SENSOR_MODE, isSensorMode)
         bundle.putString(Constants.BundleKeys.SPEED_TYPE, speedType)
         intent.putExtras(bundle)
+        startActivity(intent)
+        finish()
+    }
+
+    private fun openHighScores() {
+        val intent = Intent(this, HighScoresActivity::class.java)
         startActivity(intent)
         finish()
     }

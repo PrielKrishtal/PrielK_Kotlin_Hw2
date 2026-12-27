@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.appcompat.widget.LinearLayoutCompat xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/score_row_margin"
+    android:background="@drawable/bg_score_row"
+    android:foreground="?attr/selectableItemBackground"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:padding="@dimen/score_row_padding">
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/score_LBL_rank"
+        android:layout_width="@dimen/score_rank_width"
+        android:layout_height="wrap_content"
+        android:textColor="@color/fab_bg"
+        android:textSize="@dimen/score_row_text_size"
+        android:textStyle="bold"
+        tools:text="#1" />
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/score_LBL_score"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:textColor="@color/white"
+        android:textSize="@dimen/score_row_text_size"
+        android:textStyle="bold"
+        tools:text="Score: 120" />
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/score_LBL_date"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="@dimen/score_row_margin"
+        android:textColor="@color/white"
+        android:textSize="@dimen/score_date_text_size"
+        tools:text="27/12/26 10:30" />
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/score_LBL_pin"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/location_pin"
+        android:textSize="@dimen/score_date_text_size" />
+
+</androidx.appcompat.widget.LinearLayoutCompat>

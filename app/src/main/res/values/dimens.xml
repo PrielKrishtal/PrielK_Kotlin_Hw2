@@ -22,4 +22,13 @@
     <dimen name="menu_button_text_size">20sp</dimen>
     <dimen name="menu_logo_size">110dp</dimen>
     <dimen name="menu_logo_margin">24dp</dimen>
+    <dimen name="scores_title_size">40sp</dimen>
+    <dimen name="scores_margin">12dp</dimen>
+    <dimen name="scores_margin_side">32dp</dimen>
+    <dimen name="score_row_margin">8dp</dimen>
+    <dimen name="score_row_padding">12dp</dimen>
+    <dimen name="score_row_radius">16dp</dimen>
+    <dimen name="score_row_text_size">18sp</dimen>
+    <dimen name="score_date_text_size">14sp</dimen>
+    <dimen name="score_rank_width">44dp</dimen>
 </resources>

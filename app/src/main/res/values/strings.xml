@@ -10,4 +10,9 @@
     <string name="menu_fast">Buttons: Fast</string>
     <string name="menu_sensor">Sensor Mode</string>
     <string name="menu_scores">High Scores</string>
+    <string name="back_to_menu">Back to Menu</string>
+    <string name="no_scores">No scores yet</string>
+    <string name="no_location">No location for this score</string>
+    <string name="rank_label" translatable="false">#%1$d</string>
+    <string name="location_pin" translatable="false">📍</string>
 </resources>

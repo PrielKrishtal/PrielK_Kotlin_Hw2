@@ -4,4 +4,5 @@
     <color name="white">#FFFFFFFF</color>
     <color name="fab_bg">#22B8DF</color>
     <color name="fab_icon">#FFFFFF</color>
+    <color name="score_row_bg">#CC181A1E</color>
 </resources>

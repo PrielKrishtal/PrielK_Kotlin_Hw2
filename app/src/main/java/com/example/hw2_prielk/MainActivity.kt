@@ -339,7 +339,7 @@ class MainActivity : AppCompatActivity(), SensorEventListener {
     }
 
     private fun changeActivity() {
-        val intent = Intent(this, MenuActivity::class.java)
+        val intent = Intent(this, HighScoresActivity::class.java)
         startActivity(intent)
         finish()
     }

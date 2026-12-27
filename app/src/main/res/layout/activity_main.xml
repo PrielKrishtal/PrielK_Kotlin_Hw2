@@ -8,7 +8,6 @@
     android:layout_height="match_parent"
     tools:context=".MainActivity">
 
-
     <androidx.appcompat.widget.LinearLayoutCompat
         android:id="@+id/main_LAY_road"
         android:layout_width="match_parent"
